@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Builds, IDEs, macOS
+/build/
+.idea/
+.vscode/
+.DS_Store
+
+# Claude Code: persönliche lokale Einstellungen
+.claude/settings.local.json
