@@ -3,11 +3,11 @@
 Häkchen setze ich selbst (oder Claude Code nach meiner Bestätigung).
 
 ## Setup
-- [ ] Projekt in Godot angelegt, Assets importiert
-- [ ] Git-Repo initialisiert, erster Commit „Project setup“
+- [x] Projekt in Godot angelegt, Assets importiert
+- [x] Git-Repo initialisiert, erster Commit „Project setup“
 
 ## Tutorial „Your first 2D game“
-- [ ] 1. Setting up the project (Fenstergröße 480×720, Stretch-Modus)
+- [x] 1. Setting up the project (Fenstergröße 480×720, Stretch-Modus)
   - https://docs.godotengine.org/en/stable/getting_started/first_2d_game/01.project_setup.html
 - [ ] 2. Creating the player scene (Area2D, AnimatedSprite2D, CollisionShape2D)
   - https://docs.godotengine.org/en/stable/getting_started/first_2d_game/02.player_scene.html
