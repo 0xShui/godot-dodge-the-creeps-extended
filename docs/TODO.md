@@ -9,9 +9,9 @@ Häkchen setze ich selbst (oder Claude Code nach meiner Bestätigung).
 ## Tutorial „Your first 2D game“
 - [x] 1. Setting up the project (Fenstergröße 480×720, Stretch-Modus)
   - https://docs.godotengine.org/en/stable/getting_started/first_2d_game/01.project_setup.html
-- [ ] 2. Creating the player scene (Area2D, AnimatedSprite2D, CollisionShape2D)
+- [x] 2. Creating the player scene (Area2D, AnimatedSprite2D, CollisionShape2D)
   - https://docs.godotengine.org/en/stable/getting_started/first_2d_game/02.player_scene.html
-- [ ] 3. Coding the player (Input, `_process`, eigenes Signal `hit`)
+- [x] 3. Coding the player (Input, `_process`, eigenes Signal `hit`)
   - https://docs.godotengine.org/en/stable/getting_started/first_2d_game/03.coding_the_player.html
 - [ ] 4. Creating the enemy (RigidBody2D, VisibleOnScreenNotifier2D)
   - https://docs.godotengine.org/en/stable/getting_started/first_2d_game/04.creating_the_enemy.html
