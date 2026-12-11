@@ -23,7 +23,7 @@ Häkchen setze ich selbst (oder Claude Code nach meiner Bestätigung).
   - https://docs.godotengine.org/en/stable/getting_started/first_2d_game/07.finishing-up.html
 
 ## Reflexion für Tower of Exile
-- [ ] Kurz notieren: Was davon nehme ich mit? (Spawner, HUD, Signale, Pfade)
+- [ ] Kurz notieren: Was davon nehme ich mit? (Spawner, HUD, Signale, Pfade) – in `docs/learning_notes.md` unter „Meine Reflexion“
 
 ## Danach (optional)
 Reihenfolge wie geplant (Anleitungen: `docs/feature_instructions.md`):
