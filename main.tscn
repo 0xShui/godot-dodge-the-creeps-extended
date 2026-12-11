@@ -31,7 +31,7 @@ wait_time = 0.5
 [node name="ScoreTimer" type="Timer" parent="." unique_id=43332951]
 
 [node name="StartTimer" type="Timer" parent="." unique_id=931845910]
-wait_time = 3.6999999999999997
+wait_time = 3.7
 one_shot = true
 
 [node name="Player" parent="." unique_id=655502941 instance=ExtResource("2_h2yge")]
