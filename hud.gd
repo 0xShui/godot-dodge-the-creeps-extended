@@ -7,8 +7,8 @@ func show_message(text: String) -> void:
 	$Message.text = text
 	$Message.show()
 	$MessageTimer.start()
-	
-	
+
+
 func show_game_over() -> void:
 	show_message("Game Over")
 	# Wait until the MessageTimer has counted down.

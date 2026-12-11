@@ -2,8 +2,9 @@ extends Area2D
 
 signal hit
 
-@export var speed: float = 400 # How fast the player will move (pixels/sec).
+@export var speed: float = 400.0 # How fast the player will move (pixels/sec).
 var screen_size: Vector2 # Size of the game window.
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,10 +29,10 @@ func _process(delta: float) -> void:
 		$AnimatedSprite2D.play()
 	else:
 		$AnimatedSprite2D.stop()
-		
+
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
-	
+
 	if velocity.x != 0:
 		$AnimatedSprite2D.animation = "walk"
 		$AnimatedSprite2D.flip_v = false
@@ -42,11 +43,12 @@ func _process(delta: float) -> void:
 		$AnimatedSprite2D.flip_v = velocity.y > 0
 
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body: Node2D) -> void:
 	hide() # Player disappears after being hit.
 	hit.emit()
 	# Must be deferred as we can't change physics properties on a physics callback.
 	$CollisionShape2D.set_deferred("disabled", true)
+
 
 func start(pos: Vector2) -> void:
 	position = pos
