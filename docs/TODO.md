@@ -26,3 +26,17 @@ Häkchen setze ich selbst (oder Claude Code nach meiner Bestätigung).
 - [ ] Kurz notieren: Was davon nehme ich mit? (Spawner, HUD, Signale, Pfade)
 
 ## Danach (optional)
+Reihenfolge wie geplant (Anleitungen: `docs/feature_instructions.md`):
+- [ ] 1. Highscore: Top 3 oben links im HUD, bei Game Over aktualisieren (Arrays, sort_custom/Lambdas, call down)
+  - Entscheidungen: Score 0 kommt in die Liste, Gleichstände werden normal mit aufgenommen
+  - [ ] Teil 2: Highscores speichern (`user://`, ConfigFile), funktioniert auch im exportierten Spiel
+- [ ] 2. Spielfeld vergrößern (Fenstergröße, MobPath, StartPosition, HUD-Layout prüfen)
+- [ ] 3. Schwierigkeit steigt mit der Zeit (MobTimer schneller, Mobs schneller)
+- [ ] 4. Pause mit Esc (`get_tree().paused`, `process_mode`, HUD läuft weiter)
+- [ ] 5. Leben: 3 Herzen oben rechts im HUD, bei Treffer verschwindet eins (HBoxContainer, kurze Unverwundbarkeit, ggf. Blinken per Tween)
+  - Offen: Herz-Grafik (nicht im Asset-Pack)
+
+Weitere Ideen (ohne Reihenfolge):
+- Power-up, z. B. Schild (neue Area2D-Szene, Gruppen, Signale)
+- Lautstärke-Regler (Audio-Busse, HSlider)
+- Controller-Support (`Input.get_vector`)
