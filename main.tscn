@@ -9,7 +9,7 @@
 
 [sub_resource type="Curve2D" id="Curve2D_1bvp3"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 600, 0, 0, 0, 0, 0, 600, 900, 0, 0, 0, 0, 0, 900, 0, 0, 0, 0, 0, 0)
 }
 point_count = 5
 
@@ -37,7 +37,7 @@ one_shot = true
 [node name="Player" parent="." unique_id=655502941 instance=ExtResource("2_h2yge")]
 
 [node name="StartPosition" type="Marker2D" parent="." unique_id=2065584330]
-position = Vector2(240, 450)
+position = Vector2(300, 550)
 
 [node name="MobPath" type="Path2D" parent="." unique_id=298490047]
 curve = SubResource("Curve2D_1bvp3")

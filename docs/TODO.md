@@ -30,7 +30,7 @@ Reihenfolge wie geplant (Anleitungen: `docs/feature_instructions.md`):
 - [x] 1. Highscore: Top 3 oben links im HUD, bei Game Over aktualisieren (Arrays, sort_custom/Lambdas, call down)
   - Entscheidungen: Score 0 kommt in die Liste, Gleichstände werden normal mit aufgenommen
   - [ ] Teil 2: Highscores speichern (`user://`, ConfigFile), funktioniert auch im exportierten Spiel
-- [ ] 2. Spielfeld vergrößern (Fenstergröße, MobPath, StartPosition, HUD-Layout prüfen)
+- [x] 2. Spielfeld vergrößern (Fenstergröße, MobPath, StartPosition, HUD-Layout prüfen)
 - [ ] 3. Schwierigkeit steigt mit der Zeit (MobTimer schneller, Mobs schneller)
 - [ ] 4. Pause mit Esc (`get_tree().paused`, `process_mode`, HUD läuft weiter)
 - [ ] 5. Leben: 3 Herzen oben rechts im HUD, bei Treffer verschwindet eins (HBoxContainer, kurze Unverwundbarkeit, ggf. Blinken per Tween)

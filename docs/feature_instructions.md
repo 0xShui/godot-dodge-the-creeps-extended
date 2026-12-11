@@ -189,11 +189,11 @@ selbst jede Stelle mit Positionen oder Größen:
 
 | Stelle | Automatisch? | Warum? |
 |---|---|---|
-| `ColorRect` (Hintergrund) | ? | Schau dir das Layout an (Anker-Preset) |
-| HUD-Labels und Button | ? | Ebenfalls Anker |
-| `player.gd` (`screen_size`) | ? | Wo kommt der Wert her? |
-| `MobPath` | ? | Woraus besteht die Kurve? |
-| `StartPosition` | ? | |
+| `ColorRect` (Hintergrund) | ja | Schau dir das Layout an (Anker-Preset) |
+| HUD-Labels und Button | ja | Ebenfalls Anker |
+| `player.gd` (`screen_size`) | ja | Wo kommt der Wert her? |
+| `MobPath` | nein| Woraus besteht die Kurve? |
+| `StartPosition` | nein | |
 
 Alles, was eine feste Zahl ist, musst du von Hand anpassen. Alles, was über Anker oder `get_viewport_rect()` läuft, passt
 sich selbst an. Die Erkenntnis für Tower of Exile: **Lieber relativ als absolut positionieren.**
