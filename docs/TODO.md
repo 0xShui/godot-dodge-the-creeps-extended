@@ -27,7 +27,7 @@ Häkchen setze ich selbst (oder Claude Code nach meiner Bestätigung).
 
 ## Danach (optional)
 Reihenfolge wie geplant (Anleitungen: `docs/feature_instructions.md`):
-- [ ] 1. Highscore: Top 3 oben links im HUD, bei Game Over aktualisieren (Arrays, sort_custom/Lambdas, call down)
+- [x] 1. Highscore: Top 3 oben links im HUD, bei Game Over aktualisieren (Arrays, sort_custom/Lambdas, call down)
   - Entscheidungen: Score 0 kommt in die Liste, Gleichstände werden normal mit aufgenommen
   - [ ] Teil 2: Highscores speichern (`user://`, ConfigFile), funktioniert auch im exportierten Spiel
 - [ ] 2. Spielfeld vergrößern (Fenstergröße, MobPath, StartPosition, HUD-Layout prüfen)

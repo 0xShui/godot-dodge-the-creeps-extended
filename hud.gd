@@ -32,3 +32,13 @@ func _on_message_timer_timeout() -> void:
 func _on_start_button_pressed() -> void:
 	$StartButton.hide()
 	start_game.emit()
+
+
+func update_highscores(scores: Array[int]) -> void:
+	$HighscoreLabel.text = "" # empty the label first
+
+	for i: int in range(scores.size()):
+		var padded_score: String = "%03d" % scores[i] # pad to 3 digits
+		$HighscoreLabel.text += padded_score
+		if i != (scores.size() - 1):
+			$HighscoreLabel.text += "\n"

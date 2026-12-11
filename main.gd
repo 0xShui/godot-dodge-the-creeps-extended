@@ -2,6 +2,7 @@ extends Node
 
 @export var mob_scene: PackedScene
 var score: int
+var highscores: Array[int]
 
 
 func game_over() -> void:
@@ -10,6 +11,12 @@ func game_over() -> void:
 	$HUD.show_game_over()
 	$Music.stop()
 	$DeathSound.play()
+	# add to highscore list
+	highscores.append(score)
+	highscores.sort()
+	highscores.reverse()
+	highscores = highscores.slice(0, 3)
+	$HUD.update_highscores(highscores)
 
 
 func new_game() -> void:
