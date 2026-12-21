@@ -154,6 +154,37 @@ if error == OK:
 Beim **allerersten Start** gibt es die Datei noch nicht. `load()` liefert dann einen Fehlercode ungleich `OK`
 (`ERR_FILE_NOT_FOUND`), und du startest mit einer leeren Liste. Das ist kein echter Fehler, sondern der Normalfall.
 
+**Wo liegt `user://` im fertigen Spiel?** Standardmäßig:
+
+| System | Pfad |
+|---|---|
+| macOS | `~/Library/Application Support/Godot/app_userdata/<Projektname>/` |
+| Windows | `%APPDATA%\Godot\app_userdata\<Projektname>\` |
+| Linux | `~/.local/share/godot/app_userdata/<Projektname>/` |
+
+Bei uns also `~/Library/Application Support/Godot/app_userdata/dodge the creeps/`, im Editor wie im Export. Ein
+veröffentlichtes Spiel setzt meist in den Projekteinstellungen unter *Application → Config* **Use Custom User Dir** und
+**Custom User Dir Name**, dann liegt der Ordner z. B. unter `~/Library/Application Support/Tower of Exile/`. Steam Cloud
+synchronisiert einfach ausgewählte Dateien aus diesem Ordner.
+
+**Schutz vor `gold=99999`:** Bei einem reinen Offline-Spiel nicht verhinderbar, nur erschwerbar. Code und Schlüssel liegen
+auf dem Rechner des Spielers („never trust the client“).
+
+| Stufe | Technik | Schützt vor |
+|---|---|---|
+| 0 | Klartext (`ConfigFile.save`) | nichts |
+| 1 | Binärformat (`FileAccess.store_var`) | Laien mit Texteditor (nur Verschleierung) |
+| 2 | Verschlüsselt (`ConfigFile.save_encrypted_pass`) | Gelegenheits-Cheatern. Das Passwort steckt im Spiel, Godot-Spiele lassen sich dekompilieren. |
+| 3 | Prüfsumme/HMAC | Bemerkt Änderungen, gleiches Schlüsselproblem |
+| 4 | Server ist die Wahrheit | Wirklich sicher: Gold, Käufe, Bestenlisten auf dem Server |
+
+Faustregel der Branche: Singleplayer → Cheaten meist bewusst zulassen. Sobald andere betroffen sind (Online-Bestenliste,
+Multiplayer, Echtgeld) → Stufe 4. Für dieses Projekt reicht Stufe 0.
+
+**Sicherheitsregel:** Spielstände **nicht** als Godot-Ressource (`.tres`/`.res`) aus `user://` laden. Ressourcen können
+Skripte enthalten, ein geteilter, manipulierter Spielstand könnte so Code ausführen. ConfigFile oder JSON mit einfachen
+Werten ist sicher.
+
 ### Hinweise zum Code
 
 - **Laden** gehört in Main in `_ready()`. Danach gleich `update_highscores(...)` aufrufen, damit die Liste schon vor
