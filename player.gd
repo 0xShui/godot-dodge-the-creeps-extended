@@ -1,9 +1,12 @@
+class_name Player
 extends Area2D
 
 signal hit
 
 @export var speed: float = 400.0 # How fast the player will move (pixels/sec).
 var screen_size: Vector2 # Size of the game window.
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -26,31 +29,31 @@ func _process(delta: float) -> void:
 
 	if velocity.length() > 0:
 		velocity = velocity.normalized() * speed
-		$AnimatedSprite2D.play()
+		animated_sprite_2d.play()
 	else:
-		$AnimatedSprite2D.stop()
+		animated_sprite_2d.stop()
 
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
 
 	if velocity.x != 0:
-		$AnimatedSprite2D.animation = "walk"
-		$AnimatedSprite2D.flip_v = false
+		animated_sprite_2d.animation = "walk"
+		animated_sprite_2d.flip_v = false
 		# See the note below about the following boolean assignment.
-		$AnimatedSprite2D.flip_h = velocity.x < 0
+		animated_sprite_2d.flip_h = velocity.x < 0
 	elif velocity.y != 0:
-		$AnimatedSprite2D.animation = "up"
-		$AnimatedSprite2D.flip_v = velocity.y > 0
+		animated_sprite_2d.animation = "up"
+		animated_sprite_2d.flip_v = velocity.y > 0
 
 
 func _on_body_entered(_body: Node2D) -> void:
 	hide() # Player disappears after being hit.
 	hit.emit()
 	# Must be deferred as we can't change physics properties on a physics callback.
-	$CollisionShape2D.set_deferred("disabled", true)
+	collision_shape_2d.set_deferred("disabled", true)
 
 
 func start(pos: Vector2) -> void:
 	position = pos
 	show()
-	$CollisionShape2D.disabled = false
+	collision_shape_2d.disabled = false

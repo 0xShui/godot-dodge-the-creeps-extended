@@ -1,44 +1,52 @@
+class_name Hud
 extends CanvasLayer
 
 signal start_game
 
 
+@onready var score_label: Label = $ScoreLabel
+@onready var message: Label = $Message
+@onready var message_timer: Timer = $MessageTimer
+@onready var start_button: Button = $StartButton
+@onready var highscore_label: Label = $HighscoreLabel
+
+
 func show_message(text: String) -> void:
-	$Message.text = text
-	$Message.show()
-	$MessageTimer.start()
+	message.text = text
+	message.show()
+	message_timer.start()
 
 
 func show_game_over() -> void:
 	show_message("Game Over")
 	# Wait until the MessageTimer has counted down.
-	await $MessageTimer.timeout
+	await message_timer.timeout
 
-	$Message.text = "Dodge the Creeps!!"
-	$Message.show()
+	message.text = "Dodge the Creeps!!"
+	message.show()
 	# Make a one-shot timer and wait for it to finish.
 	await get_tree().create_timer(1.0).timeout
-	$StartButton.show()
+	start_button.show()
 
 
 func update_score(score: int) -> void:
-	$ScoreLabel.text = str(score)
+	score_label.text = str(score)
 
 
 func _on_message_timer_timeout() -> void:
-	$Message.hide()
+	message.hide()
 
 
 func _on_start_button_pressed() -> void:
-	$StartButton.hide()
+	start_button.hide()
 	start_game.emit()
 
 
 func update_highscores(scores: Array[int]) -> void:
-	$HighscoreLabel.text = "" # empty the label first
+	highscore_label.text = "" # empty the label first
 
 	for i: int in range(scores.size()):
 		var padded_score: String = "%03d" % scores[i] # pad to 3 digits
-		$HighscoreLabel.text += padded_score
+		highscore_label.text += padded_score
 		if i != (scores.size() - 1):
-			$HighscoreLabel.text += "\n"
+			highscore_label.text += "\n"

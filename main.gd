@@ -11,29 +11,37 @@ extends Node
 var score: int
 var highscores: Array[int]
 
+@onready var hud: Hud = $HUD
+@onready var mob_timer: Timer = $MobTimer
+@onready var score_timer: Timer = $ScoreTimer
+@onready var start_timer: Timer = $StartTimer
+@onready var music: AudioStreamPlayer = $Music
+@onready var death_sound: AudioStreamPlayer = $DeathSound
+@onready var player: Player = $Player
+@onready var start_position: Marker2D = $StartPosition
 
 func game_over() -> void:
-	$ScoreTimer.stop()
-	$MobTimer.stop()
-	$HUD.show_game_over()
-	$Music.stop()
-	$DeathSound.play()
+	score_timer.stop()
+	mob_timer.stop()
+	hud.show_game_over()
+	music.stop()
+	death_sound.play()
 	# add to highscore list
 	highscores.append(score)
 	highscores.sort()
 	highscores.reverse()
 	highscores = highscores.slice(0, 3)
-	$HUD.update_highscores(highscores)
+	hud.update_highscores(highscores)
 
 
 func new_game() -> void:
 	score = 0
-	$Player.start($StartPosition.position)
-	$StartTimer.start()
-	$HUD.update_score(score)
-	$HUD.show_message("Get Ready")
+	player.start(start_position.position)
+	start_timer.start()
+	hud.update_score(score)
+	hud.show_message("Get Ready")
 	get_tree().call_group("mobs", "queue_free")
-	$Music.play()
+	music.play()
 	_update_mob_interval()
 
 
@@ -66,17 +74,17 @@ func _on_mob_timer_timeout() -> void:
 
 func _on_score_timer_timeout() -> void:
 	score += 1
-	$HUD.update_score(score)
+	hud.update_score(score)
 	_update_mob_interval()
 
 
 func _on_start_timer_timeout() -> void:
-	$MobTimer.start()
-	$ScoreTimer.start()
+	mob_timer.start()
+	score_timer.start()
 
 
 # Exponential decay: every interval_half_life points, the remaining distance
 # to min_interval halves. The interval shrinks fast at first, then levels off.
 func _update_mob_interval() -> void:
 	var decay: float = pow(0.5, score / interval_half_life)
-	$MobTimer.wait_time = min_interval + (start_interval - min_interval) * decay
+	mob_timer.wait_time = min_interval + (start_interval - min_interval) * decay
