@@ -30,8 +30,8 @@ Reihenfolge wie geplant (Anleitungen: `docs/feature_instructions.md`):
 - [x] 2. Spielfeld vergrößern (Fenstergröße, MobPath, StartPosition, HUD-Layout prüfen)
 - [x] 3. Schwierigkeit steigt mit der Zeit (MobTimer schneller, Mobs schneller)
 - [x] 4. Pause mit Esc (`get_tree().paused`, `process_mode`, HUD läuft weiter)
-- [ ] 5. Leben: 3 Herzen oben rechts im HUD, bei Treffer verschwindet eins (HBoxContainer, kurze Unverwundbarkeit, ggf. Blinken per Tween)
-  - Offen: Herz-Grafik (nicht im Asset-Pack)
+- [ ] 5. Leben: 3 Herzen oben rechts im HUD, bei Treffer wird eins leer (HBoxContainer, Textur-Wechsel voll/leer, kurze Unverwundbarkeit, ggf. Blinken per Tween)
+  - Herz-Grafiken liegen bereit: `art/ui/heart_full.svg` und `art/ui/heart_empty.svg`
 
 Weitere Ideen (ohne Reihenfolge):
 - Power-up, z. B. Schild (neue Area2D-Szene, Gruppen, Signale)

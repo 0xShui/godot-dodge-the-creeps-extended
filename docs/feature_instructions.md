@@ -354,7 +354,7 @@ Im Java-Bild ist das ein `KeyListener` statt Polling.
 
 ## 5. Leben: 3 Herzen oben rechts
 
-**Ziel:** Der Spieler hat 3 Leben, angezeigt als Herzen oben rechts. Bei einem Treffer verschwindet ein Herz, und der
+**Ziel:** Der Spieler hat 3 Leben, angezeigt als Herzen oben rechts. Bei einem Treffer wird ein Herz leer, und der
 Spieler ist kurz unverwundbar und blinkt. Beim letzten Herz ist Game Over.
 
 ### Konzept
@@ -366,7 +366,7 @@ Jetzt muss die Verantwortung neu verteilt werden:
 |---|---|
 | **Player** | meldet `hit` (signal up), wird kurz unverwundbar und blinkt. Das ist sein eigener Zustand. |
 | **Main** | zählt die Leben, sagt dem HUD Bescheid, entscheidet bei 0 auf Game Over und sagt dann dem Player, dass er verschwinden soll (call down) |
-| **HUD** | zeigt nur die Anzahl Herzen an |
+| **HUD** | zeigt nur an, wie viele der 3 Herzen voll oder leer sind |
 
 Daraus folgt: `hide()` gehört nicht mehr automatisch in `_on_body_entered`. Der Player braucht eine eigene Methode für
 „endgültig getroffen“, die Main aufruft.
@@ -392,25 +392,23 @@ den Container, die Herzen darin richten sich selbst aus. Das ist wie ein Layout-
 
 ### Schritte im Editor
 
-1. **Herz-Grafik besorgen**, das ist noch offen. Optionen:
-   - Eine eigene kleine PNG (z. B. 32 × 32 px) zeichnen.
-   - Ein freies Asset mit CC0-Lizenz (z. B. von kenney.nl) verwenden.
-   - Notlösung: ein `Label` mit dem Zeichen ♥. Je nach Schrift wird das evtl. nicht oder als Kästchen dargestellt.
-
-   Neue Grafiken in einen eigenen Unterordner legen, z. B. `art/ui/`. Die vorhandenen Dateien in `art/` nicht umbenennen.
+1. **Herz-Grafiken** sind vorhanden: `art/ui/heart_full.svg` (volles Herz) und `art/ui/heart_empty.svg` (leeres Herz),
+   beide 64 × 64 px mit gleicher Silhouette. Godot importiert SVGs automatisch als Textur.
 2. `hud.tscn` öffnen (**⇧⌘O**), den Root `HUD` auswählen, mit **⌘A** einen `HBoxContainer` hinzufügen und in `Lives` umbenennen.
 3. Anker-Preset **„Oben rechts“** wählen (Anker-Symbol in der Toolbar) und etwas Abstand zum Rand geben.
-4. `Lives` auswählen und mit **⌘A** einen `TextureRect` als Kind hinzufügen. Im Inspector die Herz-Grafik auf *Texture*
-   ziehen. Bei *Expand Mode* und *Stretch Mode* ausprobieren, bis die Größe passt.
+4. `Lives` auswählen und mit **⌘A** einen `TextureRect` als Kind hinzufügen. Im Inspector `heart_full.svg` auf
+   *Texture* ziehen. Für die Größe: *Expand Mode* auf `Ignore Size`, *Stretch Mode* auf `Keep Aspect Centered` und
+   *Custom Minimum Size* auf ca. 40 × 40.
 5. Das Herz zweimal duplizieren (**⌘D**), damit es drei sind. Der Container ordnet sie automatisch an.
 6. Abstand zwischen den Herzen: `Lives` auswählen, *Theme Overrides → Constants → Separation*.
 7. Speichern mit **⌘S**.
 
 ### Hinweise zum Code
 
-- **`hud.gd`:** Eine Methode wie `update_lives(lives: int)`. Idee: über die Kinder von `$Lives` laufen und jedes Herz nur
-  zeigen, wenn sein Index kleiner als die Anzahl Leben ist. Die Schleife mit Index kennst du aus Kapitel 1 (Highscore).
-  `visible` kann man direkt mit einem `bool`-Ausdruck setzen, wie `flip_v = velocity.y > 0` beim Player.
+- **`hud.gd`:** Eine Methode wie `update_lives(lives: int)`. Idee: über die Kinder von `$Lives` laufen und je nach
+  Index die `texture` setzen: voll, wenn der Index kleiner als die Anzahl Leben ist, sonst leer. Die Schleife mit Index
+  kennst du aus Kapitel 1 (Highscore). Alle drei Herzen bleiben immer sichtbar, `visible` brauchst du hier nicht.
+  Die beiden Grafiken kommen als `@export`-Variablen vom Typ `Texture2D` ins Skript und werden im Inspector zugewiesen.
 - **`player.gd`:**
   - `_on_body_entered`: `hit` senden und Unverwundbarkeit starten, aber nicht mehr verstecken.
   - Eine neue Methode für das endgültige Ausscheiden, die das bisherige `hide()` übernimmt.
@@ -424,9 +422,9 @@ den Container, die Herzen darin richten sich selbst aus. Das ist wie ein Layout-
 
 ### Testen
 
-- Treffer 1 und 2: Ein Herz verschwindet, der Player blinkt und kann kurz nicht getroffen werden.
+- Treffer 1 und 2: Ein Herz wird leer, der Player blinkt und kann kurz nicht getroffen werden.
 - Treffer 3: Game Over wie bisher, inklusive Death Sound und Highscore-Aktualisierung.
-- Neues Spiel: wieder 3 Herzen, der Player ist normal sichtbar.
+- Neues Spiel: wieder 3 volle Herzen, der Player ist normal sichtbar.
 - Während des Blinkens pausieren (Esc): Was passiert mit dem Tween? Tweens gehören zum Node, der sie erzeugt hat, und
   pausieren mit ihm.
 
