@@ -10,6 +10,7 @@ action = &"start_game"
 events = [SubResource("InputEventAction_5vw27")]
 
 [node name="HUD" type="CanvasLayer" unique_id=363498589]
+process_mode = 3
 script = ExtResource("1_64ctp")
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=281930517]

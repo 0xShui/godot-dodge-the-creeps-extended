@@ -32,7 +32,7 @@ Reihenfolge wie geplant (Anleitungen: `docs/feature_instructions.md`):
   - [ ] Teil 2: Highscores speichern (`user://`, ConfigFile), funktioniert auch im exportierten Spiel
 - [x] 2. Spielfeld vergrößern (Fenstergröße, MobPath, StartPosition, HUD-Layout prüfen)
 - [x] 3. Schwierigkeit steigt mit der Zeit (MobTimer schneller, Mobs schneller)
-- [ ] 4. Pause mit Esc (`get_tree().paused`, `process_mode`, HUD läuft weiter)
+- [x] 4. Pause mit Esc (`get_tree().paused`, `process_mode`, HUD läuft weiter)
 - [ ] 5. Leben: 3 Herzen oben rechts im HUD, bei Treffer verschwindet eins (HBoxContainer, kurze Unverwundbarkeit, ggf. Blinken per Tween)
   - Offen: Herz-Grafik (nicht im Asset-Pack)
 

@@ -3,6 +3,8 @@ extends CanvasLayer
 
 signal start_game
 
+var is_playing: bool = false
+
 @onready var score_label: Label = $ScoreLabel
 @onready var message: Label = $Message
 @onready var message_timer: Timer = $MessageTimer
@@ -17,6 +19,7 @@ func show_message(text: String) -> void:
 
 
 func show_game_over() -> void:
+	is_playing = false
 	show_message("Game Over")
 	# Wait until the MessageTimer has counted down.
 	await message_timer.timeout
@@ -39,6 +42,21 @@ func _on_message_timer_timeout() -> void:
 func _on_start_button_pressed() -> void:
 	start_button.hide()
 	start_game.emit()
+	is_playing = true
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		if not is_playing:
+			return
+
+		get_tree().paused = not get_tree().paused
+		if get_tree().paused:
+			message_timer.stop()
+			message.text = "Pause - Esc to continue"
+			message.show()
+		else:
+			message.hide()
 
 
 func update_highscores(scores: Array[int]) -> void:
