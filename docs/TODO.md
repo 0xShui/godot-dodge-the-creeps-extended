@@ -26,7 +26,7 @@ Häkchen setze ich selbst (oder Claude Code nach meiner Bestätigung).
 Reihenfolge wie geplant (Anleitungen: `docs/feature_instructions.md`):
 - [x] 1. Highscore: Top 3 oben links im HUD, bei Game Over aktualisieren (Arrays, sort_custom/Lambdas, call down)
   - Entscheidungen: Score 0 kommt in die Liste, Gleichstände werden normal mit aufgenommen
-  - [ ] Teil 2: Highscores speichern (`user://`, ConfigFile), funktioniert auch im exportierten Spiel
+  - [x] Teil 2: Highscores speichern (`user://`, ConfigFile), funktioniert auch im exportierten Spiel
 - [x] 2. Spielfeld vergrößern (Fenstergröße, MobPath, StartPosition, HUD-Layout prüfen)
 - [x] 3. Schwierigkeit steigt mit der Zeit (MobTimer schneller, Mobs schneller)
 - [x] 4. Pause mit Esc (`get_tree().paused`, `process_mode`, HUD läuft weiter)

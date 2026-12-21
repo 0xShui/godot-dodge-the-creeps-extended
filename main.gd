@@ -1,5 +1,9 @@
 extends Node
 
+const HIGHSCORE_FILE: String = "user://highscores.cfg"
+const HIGHSCORE_SECTION: String = "scores"
+const HIGHSCORE_KEY: String = "top"
+
 @export var mob_scene: PackedScene
 @export var minimum_speed: float = 150.0 # Lower bound of the mob speed range at score 0 (pixels/sec).
 @export var speed_range: float = 100.0 # Spread between slowest and fastest mob (pixels/sec).
@@ -10,6 +14,7 @@ extends Node
 
 var score: int
 var highscores: Array[int]
+var highscore_file: ConfigFile = ConfigFile.new()
 
 @onready var hud: Hud = $HUD
 @onready var mob_timer: Timer = $MobTimer
@@ -19,6 +24,17 @@ var highscores: Array[int]
 @onready var death_sound: AudioStreamPlayer = $DeathSound
 @onready var player: Player = $Player
 @onready var start_position: Marker2D = $StartPosition
+
+
+func _ready() -> void:
+	var file_error: Error = highscore_file.load(HIGHSCORE_FILE)
+
+	if file_error == OK:
+		highscores.assign(highscore_file.get_value(
+			HIGHSCORE_SECTION, HIGHSCORE_KEY, []))
+
+	hud.update_highscores(highscores)
+
 
 func game_over() -> void:
 	score_timer.stop()
@@ -32,6 +48,10 @@ func game_over() -> void:
 	highscores.reverse()
 	highscores = highscores.slice(0, 3)
 	hud.update_highscores(highscores)
+	highscore_file.set_value(HIGHSCORE_SECTION, HIGHSCORE_KEY, highscores)
+	var save_error: Error = highscore_file.save(HIGHSCORE_FILE)
+	if save_error != OK:
+		push_error("Could not save highscores to %s: %s" % [HIGHSCORE_FILE, error_string(save_error)])
 
 
 func new_game() -> void:

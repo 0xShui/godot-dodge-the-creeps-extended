@@ -1,7 +1,7 @@
 # Lernnotizen – Dodge the Creeps
 
 Sammlung der Konzepte und Stolperfallen aus dem Tutorial und den optionalen Features (siehe `docs/TODO.md`),
-als Nachschlagewerk für Tower of Exile. Stand: Tutorial-Kapitel 1–7 und Features 1–4 abgeschlossen (Dezember 2026).
+als Nachschlagewerk für Tower of Exile. Stand: Tutorial-Kapitel 1–7 und Features 1–4 und 1b abgeschlossen (Dezember 2026).
 
 ## Was ich gelernt habe (Kurzfassung)
 
@@ -17,6 +17,12 @@ Eine Zeile pro Erkenntnis. Details stehen weiter unten bzw. in `docs/feature_ins
 **Feature 1 – Highscore**
 - Typisierte Arrays (`Array[int]`) wie `List<Integer>`: `append`, `sort`, `reverse`, `slice`.
 - Daten gehören zu Main (Model), das HUD zeigt nur an (View).
+
+**Feature 1b – Highscores speichern**
+- `res://` ist im Export nur lesbar, `user://` ist der beschreibbare App-Datenordner.
+- `ConfigFile` ist wie `Properties` mit Sektionen und Typen; das Default bei `get_value()` ist der Wert, der bei fehlendem Eintrag zurückkommt.
+- Keine Exceptions: Fehler kommen als `Error` zurück. `OK` ist 0, also nie `if load(...)`, sondern `== OK`.
+- Fehler melden mit `push_error()` + `error_string()`. `assert()` gilt nur im Debug-Build.
 
 **Feature 2 – Spielfeld vergrößern**
 - Was über Anker oder `get_viewport_rect()` läuft, passt sich selbst an; feste Zahlen nicht. Lieber relativ positionieren.
@@ -104,6 +110,8 @@ Eine Zeile pro Erkenntnis. Details stehen weiter unten bzw. in `docs/feature_ins
 | Laufzeitfehler bei Esc | Signal mit sich selbst verbunden, Zielmethode existiert nicht | Kein Signal an sich selbst, direkt aufrufen |
 | Pausemeldung verschwindet nicht | `if`/`else` auf „Runde läuft“ statt auf `get_tree().paused` | Erst Guard Clause, dann nach dem neuen Zustand verzweigen |
 | Pausemeldung verschwindet von selbst | `MessageTimer` läuft im HUD (`Always`) weiter | Beim Pausieren laufende HUD-Timer stoppen |
+| Highscore nach Neustart weg | `if highscore_file.load(...)`: `OK` = 0 = false | `Error` immer mit `== OK` vergleichen |
+| `= null` für Exports in der `.tscn` | Szene gespeichert, während das Skript einen Parse-Fehler hatte | Erst das Skript reparieren, dann die Szene speichern |
 
 ## Bezug zu Tower of Exile
 
@@ -121,7 +129,7 @@ Eine Zeile pro Erkenntnis. Details stehen weiter unten bzw. in `docs/feature_ins
 | `CanvasLayer`-HUD | Leben, Gold, Etage |
 | `CharacterBody2D` (statt `Area2D`/`RigidBody2D`) | Wahrscheinlich für Spieler/Gegner: eingebautes `velocity` + `move_and_slide()` |
 | `Input.get_vector()` | Falls Controller-Support gewünscht |
-| `user://` + ConfigFile (geplant) | Spielstände, Einstellungen |
+| `user://` + ConfigFile | Spielstände, Einstellungen |
 | `get_tree().paused` + `process_mode` | Pausemenü, Inventar, Level-up-Auswahl, Dialoge |
 | `_unhandled_input` | Tastendrücke wie „Inventar öffnen“ |
 | Explizite Zustandsvariablen (später `enum`) | Menü / Spiel / Pause / Inventar |
