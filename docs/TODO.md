@@ -22,9 +22,6 @@ Häkchen setze ich selbst (oder Claude Code nach meiner Bestätigung).
 - [x] 7. Finishing up (Hintergrund, Musik, Tastatur-Shortcut)
   - https://docs.godotengine.org/en/stable/getting_started/first_2d_game/07.finishing-up.html
 
-## Reflexion für Tower of Exile
-- [ ] Kurz notieren: Was davon nehme ich mit? (Spawner, HUD, Signale, Pfade) – in `docs/learning_notes.md` unter „Meine Reflexion“
-
 ## Danach (optional)
 Reihenfolge wie geplant (Anleitungen: `docs/feature_instructions.md`):
 - [x] 1. Highscore: Top 3 oben links im HUD, bei Game Over aktualisieren (Arrays, sort_custom/Lambdas, call down)

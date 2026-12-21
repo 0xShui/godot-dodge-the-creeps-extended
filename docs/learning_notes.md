@@ -1,9 +1,44 @@
 # Lernnotizen – Dodge the Creeps
 
-Sammlung der Konzepte und Stolperfallen aus dem Tutorial, als Material für die Reflexion (siehe `docs/TODO.md`) und als
-Nachschlagewerk für Tower of Exile. Stand: Tutorial-Kapitel 1–7 abgeschlossen (Dezember 2026).
+Sammlung der Konzepte und Stolperfallen aus dem Tutorial und den optionalen Features (siehe `docs/TODO.md`),
+als Nachschlagewerk für Tower of Exile. Stand: Tutorial-Kapitel 1–7 und Features 1–4 abgeschlossen (Dezember 2026).
 
-Die eigene Reflexion steht ganz unten und ist bewusst noch leer.
+## Was ich gelernt habe (Kurzfassung)
+
+Eine Zeile pro Erkenntnis. Details stehen weiter unten bzw. in `docs/feature_instructions.md`.
+
+**Tutorial**
+- Setup: Stretch-Modus `canvas_items`, strenge Typ-Checks sind Projekteinstellungen.
+- Player: Bewegung = Richtung → `normalized()` → `* speed` → `* delta`. y zeigt nach unten.
+- Mob: `RigidBody2D` bekommt einen Anstoß, Nodes räumt man selbst mit `queue_free()` weg.
+- Main: Szenen per `@export PackedScene` + `instantiate()` erzeugen; `as` liefert bei falschem Typ still `null`.
+- HUD: Call down, signal up. Signale = Observer-Pattern, Gruppen = Tags.
+
+**Feature 1 – Highscore**
+- Typisierte Arrays (`Array[int]`) wie `List<Integer>`: `append`, `sort`, `reverse`, `slice`.
+- Daten gehören zu Main (Model), das HUD zeigt nur an (View).
+
+**Feature 2 – Spielfeld vergrößern**
+- Was über Anker oder `get_viewport_rect()` läuft, passt sich selbst an; feste Zahlen nicht. Lieber relativ positionieren.
+
+**Feature 3 – Schwierigkeit**
+- `wait_time` eines laufenden Timers greift ab dem nächsten Durchlauf.
+- Tuning-Werte als `@export`, damit Balancing im Inspector geht.
+
+**Aufräumen – Typisierte Node-Referenzen**
+- `$Node` ist nur als `Node` typisiert → `@onready var x: Typ = $Node`. Eigene Skripte brauchen dafür `class_name`.
+- `@onready` = Zuweisung kurz vor `_ready()`, wenn die Kinder im Baum sind.
+- Strings (`set_deferred("disabled", …)`, Action- und Animationsnamen) prüft der Analyzer nicht.
+- Warnungen ernst nehmen: Eine `UNSAFE_*`-Warnung hat einen echten Bug gefunden.
+- Ein Godot-Upgrade schreibt `project.godot` und `*.import` um → als eigenen Commit festhalten.
+
+**Feature 4 – Pause**
+- `get_tree().paused` hält alle pausierbaren Nodes an, ohne dass Main davon wissen muss.
+- `process_mode` (Inherit, Pausable, When Paused, Always, Disabled) wirkt auf den ganzen Teilbaum.
+- Wer die Pause aufhebt, muss `Always` sein (bei uns das HUD).
+- Einmalige Tastendrücke über `_unhandled_input(event)` statt Polling in `_process`.
+- Ein Signal braucht man nur, wenn ein *anderer* Node reagieren muss. Globales (SceneTree) ruft man direkt.
+- Zustand explizit speichern (`is_playing`), nicht aus Anzeigetexten oder sichtbaren Nodes ableiten.
 
 ## Konzepte nach Kapitel
 
@@ -65,6 +100,10 @@ Die eigene Reflexion steht ganz unten und ist bewusst noch leer.
 | Mobs eingefroren außerhalb | `VisibleOnScreenEnabler2D` statt `Notifier2D` | Enabler schaltet den Elternteil ab |
 | Alte Mobs bleiben | Node nicht Mitglied der Gruppe | Gruppe anlegen ≠ Node hinzufügen |
 | Riesige `.tscn` | Import-Ressource im Inspector geändert | Import-Tab für Import-Einstellungen |
+| Player nach 1. Tod unverwundbar | Beim Umstellen auf `@onready` `disabled` am Sprite statt an der CollisionShape gesetzt | Verbleibende `UNSAFE_*`-Warnung = genau hinsehen |
+| Laufzeitfehler bei Esc | Signal mit sich selbst verbunden, Zielmethode existiert nicht | Kein Signal an sich selbst, direkt aufrufen |
+| Pausemeldung verschwindet nicht | `if`/`else` auf „Runde läuft“ statt auf `get_tree().paused` | Erst Guard Clause, dann nach dem neuen Zustand verzweigen |
+| Pausemeldung verschwindet von selbst | `MessageTimer` läuft im HUD (`Always`) weiter | Beim Pausieren laufende HUD-Timer stoppen |
 
 ## Bezug zu Tower of Exile
 
@@ -83,7 +122,6 @@ Die eigene Reflexion steht ganz unten und ist bewusst noch leer.
 | `CharacterBody2D` (statt `Area2D`/`RigidBody2D`) | Wahrscheinlich für Spieler/Gegner: eingebautes `velocity` + `move_and_slide()` |
 | `Input.get_vector()` | Falls Controller-Support gewünscht |
 | `user://` + ConfigFile (geplant) | Spielstände, Einstellungen |
-
-## Meine Reflexion
-
-<!-- TODO-Punkt „Was davon nehme ich mit?“: hier selbst schreiben, danach Review durch Claude. -->
+| `get_tree().paused` + `process_mode` | Pausemenü, Inventar, Level-up-Auswahl, Dialoge |
+| `_unhandled_input` | Tastendrücke wie „Inventar öffnen“ |
+| Explizite Zustandsvariablen (später `enum`) | Menü / Spiel / Pause / Inventar |
