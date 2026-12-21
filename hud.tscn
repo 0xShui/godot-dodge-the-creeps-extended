@@ -27,6 +27,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Message" type="Label" parent="." unique_id=158072456]
+custom_maximum_size = Vector2(420, -1)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
