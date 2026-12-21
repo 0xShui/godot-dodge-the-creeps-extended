@@ -25,7 +25,7 @@ die ich später in `~/Development/Games/tower-of-exile` brauche.
 ## Umgebung
 - macOS. Tools werden ausschließlich über Homebrew installiert, und nur nach Rückfrage.
 - Projektpfad: `~/Development/Games/dodge-the-creeps`. Das Hauptprojekt liegt daneben in `~/Development/Games/tower-of-exile`, hier nichts davon anfassen.
-- Godot 4.7 (Standard-Version, nicht .NET), GDScript, Renderer Compatibility.
+- Godot 4.8 (Standard-Version, nicht .NET), GDScript, Renderer Compatibility.
 - Godot-CLI: `godot`
 - IDE: Godot-Editor (die Doku bezieht sich darauf).
 
