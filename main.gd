@@ -11,8 +11,10 @@ const HIGHSCORE_KEY: String = "top"
 @export var start_interval: float = 0.5 # Seconds between mob spawns at score 0.
 @export var min_interval: float = 0.2 # Spawn interval the game approaches but never goes below.
 @export var interval_half_life: float = 15.0 # Points until the interval is halfway to min_interval.
+@export var start_lives: int = 3 # Start lives for the player.
 
 var score: int
+var lives: int
 var highscores: Array[int]
 var highscore_file: ConfigFile = ConfigFile.new()
 
@@ -52,9 +54,12 @@ func game_over() -> void:
 	var save_error: Error = highscore_file.save(HIGHSCORE_FILE)
 	if save_error != OK:
 		push_error("Could not save highscores to %s: %s" % [HIGHSCORE_FILE, error_string(save_error)])
+	player.die()
 
 
 func new_game() -> void:
+	lives = start_lives
+	hud.update_lives(lives)
 	score = 0
 	player.start(start_position.position)
 	start_timer.start()
@@ -108,3 +113,10 @@ func _on_start_timer_timeout() -> void:
 func _update_mob_interval() -> void:
 	var decay: float = pow(0.5, score / interval_half_life)
 	mob_timer.wait_time = min_interval + (start_interval - min_interval) * decay
+
+
+func _on_player_hit() -> void:
+	lives -= 1
+	hud.update_lives(lives)
+	if lives == 0:
+		game_over()

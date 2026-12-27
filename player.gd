@@ -4,9 +4,14 @@ extends Area2D
 signal hit
 
 @export var speed: float = 400.0 # How fast the player will move (pixels/sec).
+
 var screen_size: Vector2 # Size of the game window.
+var blink_tween: Tween
+var is_invulnerable: bool = false # Ignores further hits until the invulnerability ends.
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var invulnerability_timer: Timer = $InvulnerabilityTimer
 
 
 # Called when the node enters the scene tree for the first time.
@@ -47,13 +52,47 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(_body: Node2D) -> void:
-	hide() # Player disappears after being hit.
-	hit.emit()
+	# Several mobs can enter in the same physics frame, before the deferred
+	# disable below takes effect. Only the first one counts.
+	if is_invulnerable:
+		return
+	is_invulnerable = true
+
 	# Must be deferred as we can't change physics properties on a physics callback.
 	collision_shape_2d.set_deferred("disabled", true)
+	invulnerability_timer.start()
+
+	blink_tween = create_tween()
+	blink_tween.tween_property(self, "modulate:a", 0.2, 0.1)
+	blink_tween.tween_property(self, "modulate:a", 1.0, 0.1)
+	blink_tween.set_loops(6)
+
+	# Emit last: on the final hit, Main calls die() synchronously, which must be
+	# able to stop the timer and tween started above.
+	hit.emit()
 
 
 func start(pos: Vector2) -> void:
 	position = pos
 	show()
 	collision_shape_2d.disabled = false
+	is_invulnerable = false
+	_reset()
+
+
+func _on_invulnerability_timer_timeout() -> void:
+	collision_shape_2d.set_deferred("disabled", false)
+	is_invulnerable = false
+	_reset()
+
+
+func die() -> void:
+	hide()
+	_reset()
+
+
+func _reset() -> void:
+	invulnerability_timer.stop()
+	if blink_tween != null:
+		blink_tween.kill()
+	modulate.a = 1.0

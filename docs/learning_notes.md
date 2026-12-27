@@ -1,7 +1,7 @@
 # Lernnotizen – Dodge the Creeps
 
 Sammlung der Konzepte und Stolperfallen aus dem Tutorial und den optionalen Features (siehe `docs/TODO.md`),
-als Nachschlagewerk für Tower of Exile. Stand: Tutorial-Kapitel 1–7 und Features 1–4 und 1b abgeschlossen (Dezember 2026).
+als Nachschlagewerk für Tower of Exile. Stand: Tutorial-Kapitel 1–7 und Features 1–5 und 1b abgeschlossen (Dezember 2026).
 
 ## Was ich gelernt habe (Kurzfassung)
 
@@ -45,6 +45,15 @@ Eine Zeile pro Erkenntnis. Details stehen weiter unten bzw. in `docs/feature_ins
 - Einmalige Tastendrücke über `_unhandled_input(event)` statt Polling in `_process`.
 - Ein Signal braucht man nur, wenn ein *anderer* Node reagieren muss. Globales (SceneTree) ruft man direkt.
 - Zustand explizit speichern (`is_playing`), nicht aus Anzeigetexten oder sichtbaren Nodes ableiten.
+
+**Feature 5 – Leben**
+- Player meldet und verwaltet seinen eigenen Zustand (unverwundbar, blinkt), Main zählt und entscheidet, HUD zeigt nur an.
+- `@export var x: Texture2D` = Ressource per Inspector injizieren statt `res://`-Pfad im Code. `TextureRect.texture` tauschen wie `setIcon()`.
+- `HBoxContainer` ordnet Kinder selbst an (Layout-Manager). Offsets sieht man erst mit Anchors Preset „Custom“.
+- Tween: `create_tween()` + `tween_property(objekt, "property:sub", ziel, dauer)`. Schritte laufen nacheinander, blockiert nicht, pausiert mit seinem Node.
+- Zwei Zuweisungen im selben Frame sieht man nie, gerendert wird nur der Endstand.
+- Abbrechbares Warten → `Timer`-Node. `create_timer()` läuft auch in der Pause weiter und lässt sich nicht stoppen.
+- Signale sind synchron: erst den eigenen Zustand fertig setzen, dann `emit()`.
 
 ## Konzepte nach Kapitel
 
@@ -112,6 +121,9 @@ Eine Zeile pro Erkenntnis. Details stehen weiter unten bzw. in `docs/feature_ins
 | Pausemeldung verschwindet von selbst | `MessageTimer` läuft im HUD (`Always`) weiter | Beim Pausieren laufende HUD-Timer stoppen |
 | Highscore nach Neustart weg | `if highscore_file.load(...)`: `OK` = 0 = false | `Error` immer mit `== OK` vergleichen |
 | `= null` für Exports in der `.tscn` | Szene gespeichert, während das Skript einen Parse-Fehler hatte | Erst das Skript reparieren, dann die Szene speichern |
+| Mehrere Leben pro Treffer möglich | `body_entered` feuert pro Mob im selben Frame, `set_deferred` greift erst danach | Guard-Flag (`is_invulnerable`) statt nur Kollision abschalten |
+| Versteckter Player nach Game Over treffbar | `hit.emit()` vor Timer-Start: `die()` lief, danach wurde der Timer neu gestartet | `emit()` ans Ende, wenn der Handler Zustand ändern kann |
+| `tween_property` will nicht | Klasse statt `self`, `modulate.a` statt `"modulate:a"` | Objekt-Instanz + Property-*Name* als String |
 
 ## Bezug zu Tower of Exile
 

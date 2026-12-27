@@ -3,6 +3,9 @@ extends CanvasLayer
 
 signal start_game
 
+@export var full_heart: Texture2D
+@export var empty_heart: Texture2D
+
 var is_playing: bool = false
 
 @onready var score_label: Label = $ScoreLabel
@@ -10,6 +13,7 @@ var is_playing: bool = false
 @onready var message_timer: Timer = $MessageTimer
 @onready var start_button: Button = $StartButton
 @onready var highscore_label: Label = $HighscoreLabel
+@onready var lives_container: HBoxContainer = $Lives
 
 
 func show_message(text: String) -> void:
@@ -67,3 +71,14 @@ func update_highscores(scores: Array[int]) -> void:
 		highscore_label.text += padded_score
 		if i != (scores.size() - 1):
 			highscore_label.text += "\n"
+
+
+func update_lives(lives: int) -> void:
+	var hearts: Array[Node] = lives_container.get_children()
+
+	for i: int in range(hearts.size()):
+		var heart: TextureRect = hearts[i] as TextureRect
+		if i < lives:
+			heart.texture = full_heart
+		else:
+			heart.texture = empty_heart
