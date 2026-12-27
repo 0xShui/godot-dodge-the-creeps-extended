@@ -8,5 +8,5 @@
 .vscode/
 .DS_Store
 
-# Claude Code: persönliche lokale Einstellungen
+# Claude Code: personal local settings
 .claude/settings.local.json
